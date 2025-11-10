@@ -1,0 +1,25 @@
+# DFD Level 0: Context Diagram
+
+```mermaid
+graph TD
+    %% Define the External Entities (Square Brackets)
+    Parent[Parent/Guardian]
+    Admin[Administrator (Admin)]
+    Payment[External Payment System/School]
+
+    %% Define the System (Double Parentheses)
+    subgraph OEDPS - FCHS Online Enrollment and Payment System
+        Process0((0. OEDPS System))
+    end
+
+    %% Parent Flows
+    Parent -->|1. User Access Request/Login| Process0
+    Parent -->|2. Enrollment Data Submission| Process0
+    Parent -->|3. Required Documents Upload| Process0
+    Process0 -->|4. System Access/Interface| Parent
+    Process0 -->|5. Enrollment/Requirement Status| Parent
+
+    %% Admin Flows
+    Admin -->|6. Admin Management Actions| Process0
+    Process0 -->|7. Management Reports/Data| Admin
+    Payment -->|8. Payment Confirmation/Records| Process0
